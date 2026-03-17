@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compre pelo WhatsApp | Rosa Selvagem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#fafafa;color:#1a1a1a;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}button{font-family:inherit;cursor:pointer}
+:root{--pk:#C2185B;--pk2:#E91E63;--pkd:#880E4F;--gr:#00897B;--wa:#25D366;--wad:#128C7E}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes chk{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes mrq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pls{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.4)}50%{box-shadow:0 0 0 10px rgba(37,211,102,0)}}
+@keyframes shm{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.tk{background:var(--pk);overflow:hidden;white-space:nowrap;height:32px;display:flex;align-items:center}
+.tk-t{display:inline-flex;animation:mrq 18s linear infinite}
+.tk-i{color:#fff;font-size:11px;font-weight:500;padding:0 28px}
+.hd{background:#fff;border-bottom:1px solid #eee;position:sticky;top:0;z-index:50;padding:10px 16px}
+.hd-in{max-width:960px;margin:0 auto;display:flex;align-items:center;justify-content:center;position:relative}
+.hd-br{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none}
+.hd-br img{height:18px;width:auto;object-fit:contain}
+.hd-sb{font-size:10px;color:#888;text-align:center}
+.ct-b{background:#f5f5f5;border:none;border-radius:10px;padding:8px 12px;position:absolute;right:0;top:50%;transform:translateY(-50%);color:#999;transition:.2s}
+.ct-b.on{background:var(--pk);color:#fff}
+.ct-b svg{width:18px;height:18px}
+.ct-bg{position:absolute;top:-5px;right:-5px;background:var(--wa);color:#fff;font-size:9px;font-weight:800;width:18px;height:18px;border-radius:50%;display:none;align-items:center;justify-content:center;border:2px solid #fff}
+.ct-bg.on{display:flex}
+.bk{display:inline-block;color:var(--pk);font-size:12px;font-weight:600;text-decoration:none;padding:10px 16px}
+.bk:hover{text-decoration:underline}
+.hr{background:linear-gradient(135deg,var(--pkd),var(--pk) 40%,var(--pk2));padding:28px 16px;text-align:center;color:#fff}
+.hr h1{font-size:22px;font-weight:800;margin-bottom:4px}
+.hr p{font-size:12px;opacity:.85;max-width:400px;margin:0 auto}
+.hr-bd{display:flex;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hr-b{background:rgba(255,255,255,.14);border-radius:8px;padding:6px 12px;font-size:10px;font-weight:500}
+.sc{max-width:960px;margin:0 auto;padding:22px 16px 8px}
+.sc-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sc-t{font-size:18px;font-weight:700}
+.sc-c{font-size:11px;color:var(--pk);font-weight:600}
+.gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+@media(max-width:500px){.gd{grid-template-columns:repeat(2,1fr);gap:8px}}
+.cd{background:#fff;border-radius:12px;overflow:hidden;border:2px solid transparent;box-shadow:0 2px 8px rgba(0,0,0,.04);cursor:pointer;position:relative;display:flex;flex-direction:column;transition:.25s;animation:fadeUp .4s ease both}
+.cd:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.09)}
+.cd.sel{border-color:var(--pk);box-shadow:0 0 0 1px var(--pk),0 6px 20px rgba(194,24,91,.1)}
+.cd-iw{width:100%;aspect-ratio:1;background:#f5f5f5;position:relative;overflow:hidden}
+.cd-sk{position:absolute;inset:0;background:linear-gradient(90deg,#f0f0f0 25%,#e8e8e8 50%,#f0f0f0 75%);background-size:200% 100%;animation:shm 1.5s infinite}
+.cd-im{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.cd-im.ld{opacity:1}
+.cd-dc{position:absolute;top:7px;left:7px;background:var(--gr);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;z-index:2}
+.cd-ck{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;background:var(--pk);display:flex;align-items:center;justify-content:center;z-index:2;animation:chk .25s;box-shadow:0 2px 6px rgba(194,24,91,.3)}
+.cd-ck svg{width:12px;height:12px}
+.cd-bd{padding:10px 12px;flex:1;display:flex;flex-direction:column}
+.cd-nm{font-size:10px;font-weight:600;color:#333;line-height:1.3;margin-bottom:6px;min-height:26px;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cd-pr{margin-top:auto}
+.cd-p1{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap}
+.cd-pv{font-size:15px;font-weight:800}
+.cd-po{font-size:10px;color:#bbb;text-decoration:line-through}
+.cd-pi{font-size:9px;color:#666;margin-top:1px}.cd-pi strong{font-weight:700}
+.cd-fs{font-size:9px;font-weight:600;margin-top:2px}
+.cd-fs.fr{color:var(--gr)}.cd-fs.ec{color:#888}
+.cd-ac{margin-top:8px}
+.bt-sl{width:100%;padding:9px 0;border:none;border-radius:7px;background:linear-gradient(135deg,var(--pk),var(--pk2));color:#fff;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;transition:.2s}
+.bt-sl:hover{filter:brightness(1.08)}
+.qt-c{display:flex;align-items:center;justify-content:center;gap:12px;background:#FFF0F5;border-radius:7px;padding:5px 0}
+.qt-b{width:28px;height:28px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--pk);transition:.15s}
+.qt-b:hover{background:#f8f8f8}
+.qt-v{font-size:14px;font-weight:800;color:var(--pk);min-width:16px;text-align:center}
+.tb{max-width:960px;margin:10px auto 0;padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.tb-i{background:#fff;border-radius:10px;padding:12px 10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tb-ic{font-size:18px;margin-bottom:2px}.tb-t{font-size:10px;font-weight:700;color:#333}.tb-d{font-size:9px;color:#888}
+.ft{text-align:center;padding:20px 16px 28px;font-size:10px;color:#aaa;border-top:1px solid #eee;max-width:960px;margin:10px auto 0}
+.ft a{color:var(--pk);text-decoration:none;font-weight:600}
+.fb{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:10px 16px;display:none;justify-content:center;align-items:center;gap:16px;z-index:60;box-shadow:0 -4px 16px rgba(0,0,0,.07);animation:slideUp .35s cubic-bezier(.16,1,.3,1)}
+.fb.on{display:flex}
+.fb-ct{font-size:10px;color:#888}.fb-tl{font-size:17px;font-weight:800}
+.bt-wa{display:flex;align-items:center;gap:7px;background:var(--wa);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:13px;font-weight:700;box-shadow:0 4px 14px rgba(37,211,102,.3);transition:.2s;animation:pls 2s infinite}
+.bt-wa:hover{filter:brightness(1.06)}
+.bt-wa svg{width:18px;height:18px;flex-shrink:0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.ov.op{display:flex}
+.dw{background:#fff;border-radius:18px 18px 0 0;width:100%;max-width:460px;max-height:82vh;display:flex;flex-direction:column;overflow:hidden;animation:slideUp .35s cubic-bezier(.16,1,.3,1)}
+.dw-hd{padding:16px 18px 12px;border-bottom:1px solid #f0f0f0;display:flex;justify-content:space-between;align-items:center}
+.dw-t{font-size:16px;font-weight:800;color:var(--pk)}.dw-st{font-size:10px;color:#999;margin-top:1px}
+.dw-cl{background:#f5f5f5;border:none;width:30px;height:30px;border-radius:50%;font-size:13px;color:#666;display:flex;align-items:center;justify-content:center}
+.dw-bd{padding:8px 18px;overflow-y:auto;flex:1}
+.dw-em{text-align:center;color:#999;padding:32px 0;font-size:13px}
+.dw-it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f7f7f7}
+.dw-ig{width:48px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#f5f5f5}
+.dw-inf{flex:1;min-width:0}
+.dw-inm{font-size:11px;font-weight:600;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dw-ip{font-size:10px;color:#888;margin-top:1px}.dw-ip strong{color:#333}
+.dw-q{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.dw-qb{width:24px;height:24px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--pk)}
+.dw-qv{font-weight:800;font-size:12px;color:var(--pk);min-width:12px;text-align:center}
+.dw-ft{padding:14px 18px 24px;border-top:1px solid #eee;background:#FFFBFC}
+.dw-tr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dw-tl{font-size:12px;color:#888}.dw-tv{font-size:20px;font-weight:800;color:var(--pk)}
+.bt-sd{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--wa),var(--wad));color:#fff;border:none;border-radius:12px;padding:14px;font-size:14px;font-weight:700;box-shadow:0 4px 16px rgba(37,211,102,.3);transition:.2s}
+.bt-sd:hover{filter:brightness(1.06)}
+.bt-sd svg{width:20px;height:20px;flex-shrink:0}
+.dw-ds{text-align:center;font-size:9px;color:#aaa;margin-top:8px}
+body.hs{padding-bottom:80px}
+.dp{max-width:960px;margin:24px auto 0;padding:0 16px}
+.dp-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.dp-t{font-size:18px;font-weight:700}
+.dp-st{font-size:11px;color:#888}
+.dp-scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.dp-scroll::-webkit-scrollbar{display:none}
+.dp-cd{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06);flex:0 0 220px;scroll-snap-align:start;transition:.2s;position:relative}
+.dp-cd:hover{box-shadow:0 6px 20px rgba(0,0,0,.1);transform:translateY(-2px)}
+.dp-ph{width:100%;aspect-ratio:3/4;object-fit:cover;background:#f0f0f0;display:block}
+.dp-stars{position:absolute;left:50%;transform:translateX(-50%);bottom:auto;display:flex;gap:2px;background:#fff;padding:4px 10px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.1);z-index:2}
+.dp-star{color:var(--pk2);font-size:14px}
+.dp-info{padding:14px 14px 16px;text-align:center}
+.dp-nm{font-size:13px;font-weight:700;color:#333;display:flex;align-items:center;justify-content:center;gap:4px}
+.dp-vf{width:14px;height:14px;background:var(--pk);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.dp-vf svg{width:8px;height:8px}
+.dp-tx{font-size:11px;color:#666;line-height:1.5;margin-top:6px}
+.dp-tg{display:inline-flex;align-items:center;gap:4px;margin-top:8px;background:#F0FDF4;color:var(--gr);font-size:9px;font-weight:600;padding:3px 8px;border-radius:5px}
+.dp-nav{display:flex;gap:8px;align-items:center}
+.dp-arr{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;color:#666;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:.15s}
+.dp-arr:hover{background:#f8f8f8;border-color:#bbb}
+.oe{max-width:960px;margin:28px auto 0;padding:0 16px;text-align:center}
+.oe-t{font-size:18px;font-weight:700;margin-bottom:16px;font-style:italic;color:#333}
+.oe-wrap{overflow:hidden;position:relative;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.oe-track{display:flex;gap:48px;align-items:center;animation:oeScroll 25s linear infinite;width:max-content}
+.oe-track:hover{animation-play-state:paused}
+.oe-item{flex-shrink:0;font-size:14px;font-weight:700;color:#999;white-space:nowrap;display:flex;align-items:center;gap:6px;letter-spacing:.02em;opacity:.6;transition:.2s}
+.oe-item:hover{opacity:1}
+.oe-dot{width:6px;height:6px;border-radius:50%;background:var(--pk);opacity:.4}
+@keyframes oeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+<div class="tk"><div class="tk-t">
+<span class="tk-i">🚚 Frete Grátis acima de R$100</span><span class="tk-i">💳 Parcele em até 6x sem Juros</span><span class="tk-i">💚 5% de desconto no PIX</span><span class="tk-i">💬 Atendimento exclusivo WhatsApp</span>
+<span class="tk-i">🚚 Frete Grátis acima de R$100</span><span class="tk-i">💳 Parcele em até 6x sem Juros</span><span class="tk-i">💚 5% de desconto no PIX</span><span class="tk-i">💬 Atendimento exclusivo WhatsApp</span>
+</div></div>
+
+<header class="hd"><div class="hd-in">
+<a href="https://rosaselvagemoficial.com.br/" class="hd-br">
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMiIgZGF0YS1uYW1lPSJMYXllciAyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNDQ0LjE3IDEzOS40MyI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogI2MxMDk3ZTsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkxheWVyXzEtMiIgZGF0YS1uYW1lPSJMYXllciAxIj4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0wLDEzMi40NlY2Ljg3YzAtMS41My4yOS0yLjU4Ljg2LTMuMTUuNTctLjU3LDEuNjItLjg2LDMuMTUtLjg2aDQ2LjU3YzUuODUsMCwxMS40Mi42NywxNi43LDIsNS4yOCwxLjM0LDEwLjMxLDMuNDcsMTUuMDgsNi4zOSw0Ljc3LDIuOTMsOC41OSw3LjEsMTEuNDUsMTIuNSwyLjg2LDUuNDEsNC4zLDExLjgsNC4zLDE5LjE4LDAsMTkuOTgtOS42NywzMi43Ny0yOS4wMSwzOC4zNmwzNC4xNiw1MC4wMWMxLjY1LDMuNDMuNTEsNS4xNS0zLjQzLDUuMTVoLTE0LjEyYy0yLjgsMC01LjE1LTEuMzQtNy4wNi00LjAxbC0zMy4wMi00OC44NmgtMjIuNTJ2NDguODZjMCwxLjUzLS4yOSwyLjU4LS44NiwzLjE1LS41Ny41Ny0xLjYyLjg2LTMuMTUuODZINC4wMWMtMS41MywwLTIuNTgtLjI1LTMuMTUtLjc2LS41Ny0uNTEtLjg2LTEuNTktLjg2LTMuMjRNNDkuNjIsMjIuMTRoLTI2LjUzdjQyLjE4aDI2LjUzYzE3LjQzLDAsMjYuMTUtNy4xMiwyNi4xNS0yMS4zOHMtOC43Mi0yMC44LTI2LjE1LTIwLjgiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjIwLjA2LDExOC41M2MtMTMuMzYsMTMuNjItMjkuNDYsMjAuNDItNDguMjksMjAuNDJzLTM0Ljg2LTYuOC00OC40OC0yMC40MmMtMTMuMzYtMTMuNDktMjAuMDQtMjkuNzgtMjAuMDQtNDguODZzNi42OC0zNS4zNywyMC4wNC00OC44NkMxMzYuOTEsNy4xOSwxNTMuMDcuMzgsMTcxLjc3LjM4czM0LjkzLDYuODEsNDguMjksMjAuNDJjMTMuNDgsMTMuNDksMjAuMjMsMjkuNzcsMjAuMjMsNDguODZzLTYuNzUsMzUuMzgtMjAuMjMsNDguODZNMTcxLjc3LDExOC45MWMxMi45OCwwLDIzLjc5LTQuOTYsMzIuNDUtMTQuODksOC41Mi05LjgsMTIuNzktMjEuMjUsMTIuNzktMzQuMzZzLTQuMjYtMjQuNjgtMTIuNzktMzQuMzVjLTguNC05LjgtMTkuMjItMTQuNy0zMi40NS0xNC43cy0yMy45Miw0Ljk2LTMyLjQ1LDE0Ljg5Yy04LjUzLDkuNjctMTIuNzksMjEuMDYtMTIuNzksMzQuMTZzNC4yNiwyNC4zMSwxMi43OSwzNC4zNmM4LjUyLDkuOTMsMTkuMzQsMTQuODksMzIuNDUsMTQuODkiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMjQ0LjMsMTE4LjM0bDUuNzMtOS41NGMuODktMS45MSwxLjkxLTIuODYsMy4wNS0yLjg2LjY0LDAsMS40Ni4zMiwyLjQ4Ljk1LDExLjcxLDcuNjMsMjQuODgsMTEuNDUsMzkuNTEsMTEuNDUsMTkuMzQsMCwyOS4wMS02LjM2LDI5LjAxLTE5LjA5LDAtNi4xMS0yLjYxLTEwLjU5LTcuODMtMTMuNDYtNS4yMi0yLjg2LTE0LTUuMTItMjYuMzQtNi43OC0xMS45Ni0xLjUzLTIxLjk1LTQuNTgtMjkuOTctOS4xNi05LjY3LTUuNi0xNC41MS0xNC42OS0xNC41MS0yNy4yOSwwLTkuNDEsMy41LTE4LjM5LDEwLjUtMjYuOTEsOC4yNy05LjkzLDIxLjE4LTE0Ljg5LDM4Ljc1LTE0Ljg5LDkuMjksMCwxNy4zNywxLjIxLDI0LjI0LDMuNjMsNi43NCwyLjE2LDE0LjMyLDUuNzksMjIuNzEsMTAuODgsMi4wMywxLjE0LDIuMzUsMi45OS45Niw1LjU0bC01LjczLDkuNTRjLTEuMDIsMS45MS0yLjEsMi44Ni0zLjI0LDIuODYtLjUxLDAtMS4yNy0uMzItMi4yOS0uOTUtMTEuMzMtNy41MS0yMi45LTExLjI2LTM0Ljc0LTExLjI2LTEwLjY5LDAtMTguMiwyLjA0LTIyLjUyLDYuMTEtNC4yLDMuOTUtNi4zLDguODUtNi4zLDE0LjcsMCw2LjM3LDMuMTIsMTAuNjksOS4zNSwxMi45OCw1LjQ3LDIuMDQsMTMuMzYsMy43NiwyMy42Nyw1LjE1LDEyLjg1LDEuNTMsMjMuMjksNC43MSwzMS4zLDkuNTQsOS41NCw1LjYsMTQuMzIsMTUuMTQsMTQuMzIsMjguNjMsMCwxMS4yLTQuMzMsMjAuNzQtMTIuOTgsMjguNjMtOC42Niw3Ljg5LTIwLjgsMTEuODMtMzYuNDYsMTEuODMtMjAuNjEsMC0zNy44Ni00LjgzLTUxLjcyLTE0LjUtMi4wNC0xLjI3LTIuMzYtMy4xOC0uOTUtNS43MyIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0zNDIuNiwxMzIuNDZMNDA3LjExLDMuODJjLjI1LS4zOC42NC0uOTgsMS4xNS0xLjgxLjUxLS44My44OS0xLjM3LDEuMTQtMS42Mi4yNS0uMjUuNTctLjM4Ljk1LS4zOGguNTdjMS4wMiwwLDIuMTYsMS4yNywzLjQzLDMuODJsNjQuNTEsMTI4LjY0Yy41MSwxLjAyLjUxLDEuOTQsMCwyLjc3LS41MS44My0xLjM0LDEuMjQtMi40OCwxLjI0aC0xNy43NWMtMi4yOSwwLTQuMDctMS4zNC01LjM0LTQuMDFsLTEyLjQxLTI2LjE1aC02MC4zMWwtMTIuNDEsMjYuMTVjLS44OSwxLjY2LTEuNjUsMi43NC0yLjI5LDMuMjUtLjY0LjUxLTEuNjYuNzYtMy4wNS43NmgtMTcuNzVjLTEuMTUsMC0xLjk3LS40MS0yLjQ4LTEuMjQtLjUxLS44My0uNTEtMS43NSwwLTIuNzdNNDEwLjU1LDM5LjEzbC0yMS45NSw0Ny41M2g0NC40N2wtMjIuMTQtNDcuNTNoLS4zOFoiLz4KICAgICAgPGc+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNTE3LjQ2LDExOC40M2w1LjcyLTkuNTRjLjg5LTEuOTEsMS45MS0yLjg2LDMuMDYtMi44Ni42NCwwLDEuNDYuMzIsMi40OC45NSwxMS43LDcuNjQsMjQuODgsMTEuNDUsMzkuNTEsMTEuNDUsMTkuMzQsMCwyOS4wMS02LjM2LDI5LjAxLTE5LjA5LDAtNi4xMS0yLjYxLTEwLjU5LTcuODMtMTMuNDYtNS4yMi0yLjg2LTE0LTUuMTItMjYuMzQtNi43OC0xMS45Ni0xLjUzLTIxLjk1LTQuNTgtMjkuOTctOS4xNi05LjY3LTUuNi0xNC41LTE0LjY5LTE0LjUtMjcuMjksMC05LjQxLDMuNS0xOC4zOSwxMC41LTI2LjkxLDguMjctOS45MywyMS4xOC0xNC44OSwzOC43NS0xNC44OSw5LjI5LDAsMTcuMzcsMS4yMSwyNC4yNCwzLjYzLDYuNzQsMi4xNiwxNC4zMiw1Ljc5LDIyLjcxLDEwLjg4LDIuMDMsMS4xNSwyLjM1LDIuOTkuOTYsNS41NGwtNS43Myw5LjU0Yy0xLjAyLDEuOTEtMi4xLDIuODYtMy4yNCwyLjg2LS41MSwwLTEuMjctLjMyLTIuMjktLjk1LTExLjMzLTcuNTEtMjIuOS0xMS4yNi0zNC43NC0xMS4yNi0xMC42OSwwLTE4LjIsMi4wNC0yMi41Miw2LjExLTQuMiwzLjk1LTYuMyw4Ljg1LTYuMywxNC43LDAsNi4zNywzLjEyLDEwLjY5LDkuMzUsMTIuOTgsNS40NywyLjA0LDEzLjM2LDMuNzYsMjMuNjcsNS4xNSwxMi44NSwxLjUzLDIzLjI5LDQuNzEsMzEuMyw5LjU0LDkuNTQsNS42LDE0LjMyLDE1LjE0LDE0LjMyLDI4LjYzLDAsMTEuMi00LjMzLDIwLjc0LTEyLjk4LDI4LjYzLTguNjYsNy44OS0yMC44MSwxMS44My0zNi40NiwxMS44My0yMC42MSwwLTM3Ljg2LTQuODMtNTEuNzItMTQuNS0yLjA0LTEuMjctMi4zNi0zLjE4LS45NS01LjczIi8+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNNjMwLjI2LDEzMi41NlY2Ljk3YzAtMS41My4yOS0yLjU4Ljg2LTMuMTUuNTctLjU3LDEuNjItLjg2LDMuMTUtLjg2aDg1LjdjMS42NSwwLDIuNzcuMjgsMy4zNC44Ni41Ny41Ny44NiwxLjYyLjg2LDMuMTV2MTEuNjRjMCwxLjUzLS4yOSwyLjU4LS44NiwzLjE1LS41Ny41Ny0xLjY5Ljg2LTMuMzQuODZoLTY2LjYxdjM2LjY1aDYzLjc1YzEuNjUsMCwyLjc3LjI5LDMuMzQuODYuNTcuNTcuODYsMS42OS44NiwzLjM0djExLjY0YzAsMS41My0uMjksMi41OC0uODYsMy4xNS0uNTcuNTctMS42OS44Ni0zLjM0Ljg2aC02My43NXYzNy42aDY2LjYxYzEuNjUsMCwyLjc3LjI5LDMuMzQuODYuNTcuNTcuODYsMS42OS44NiwzLjM0djExLjY0YzAsMS41My0uMjksMi41OC0uODYsMy4xNS0uNTcuNTctMS42OS44Ni0zLjM0Ljg2aC04NS43Yy0xLjY1LDAtMi43NC0uMjktMy4yNC0uODYtLjUxLS41Ny0uNzYtMS42Mi0uNzYtMy4xNSIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTczNi43NiwxMzIuNTZWNi45N2MwLTEuNTMuMjktMi41OC44Ni0zLjE1LjU3LS41NywxLjYyLS44NiwzLjE1LS44NmgxNS4wOGMxLjUzLDAsMi41OC4yOCwzLjE1Ljg2LjU3LjU3Ljg2LDEuNjIuODYsMy4xNXYxMDkuNzVoNTkuMTdjMS41MywwLDIuNTguMjksMy4xNS44Ni41Ny41Ny44NiwxLjY5Ljg2LDMuMzR2MTEuNjRjMCwxLjUzLS4yOSwyLjU4LS44NiwzLjE1LS41Ny41Ny0xLjYyLjg2LTMuMTUuODZoLTc4LjI1Yy0xLjUzLDAtMi41OC0uMjktMy4xNS0uODYtLjU3LS41Ny0uODYtMS42Mi0uODYtMy4xNSIvPgogICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTg3MS43MSwxMzkuNDNoLS41N2MtLjM4LDAtLjctLjEtLjk1LS4yOS0uMjYtLjE5LS42MS0uNy0xLjA1LTEuNTMtLjQ1LS44My0uODYtMS41LTEuMjQtMkw4MDMuMzgsNi45N2MtLjUxLTEuMDItLjUxLTEuOTQsMC0yLjc3LjUxLS44MiwxLjMzLTEuMjQsMi40OC0xLjI0aDE3Ljc1YzIuMjksMCw0LjA3LDEuMzQsNS4zNCw0LjAxbDQyLjU2LDg4LjM3di4xOWw0Mi41Ni04OC41NmMxLjI3LTIuNjcsMy4wNS00LjAxLDUuMzQtNC4wMWgxNy43NWMxLjE1LDAsMS45Ny40NSwyLjQ4LDEuMzQuNTEuODkuNTEsMS43OCwwLDIuNjdsLTY0LjUxLDEyOC42NGMtLjI2LjUxLS41NywxLjA1LS45NSwxLjYyLS4zOC41Ny0uNjcuOTgtLjg2LDEuMjQtLjE5LjI1LS40Mi40OC0uNjcuNjctLjI2LjE5LS41Ny4yOS0uOTUuMjkiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik05MTAuNjQsMTMyLjU2TDk3NS4xNiwzLjkxYy4yNS0uMzguNjQtLjk4LDEuMTQtMS44MS41MS0uODMuODktMS4zNiwxLjE1LTEuNjIuMjUtLjI1LjU3LS4zOC45NS0uMzhoLjU3YzEuMDIsMCwyLjE2LDEuMjcsMy40MywzLjgybDY0LjUxLDEyOC42NGMuNTEsMS4wMi41MSwxLjk0LDAsMi43Ny0uNTEuODMtMS4zNCwxLjI0LTIuNDgsMS4yNGgtMTcuNzVjLTIuMjksMC00LjA3LTEuMzQtNS4zNC00LjAxbC0xMi40MS0yNi4xNWgtNjAuMzFsLTEyLjQxLDI2LjE1Yy0uODksMS42Ni0xLjY1LDIuNzQtMi4yOSwzLjI1LS42NC41MS0xLjY1Ljc2LTMuMDUuNzZoLTE3Ljc1Yy0xLjE1LDAtMS45Ny0uNDEtMi40OC0xLjI0LS41MS0uODItLjUxLTEuNzUsMC0yLjc3TTk3OC41OSwzOS4yMmwtMjEuOTUsNDcuNTNoNDQuNDdsLTIyLjE0LTQ3LjUzaC0uMzhaIi8+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTExMC4xLDgwLjQ1di0xMS42NGMwLTEuNjUuMjktMi43My44Ni0zLjI0LjU3LS41MSwxLjYyLS43NiwzLjE1LS43Nmg0Ni41N2MxLjUzLDAsMi41OC4yOSwzLjE1Ljg2LjU3LjU3Ljg2LDEuNjIuODYsMy4xNXY0My4zM2MwLDIuNTUtMS4wMiw0Ljg0LTMuMDUsNi44Ny02LjQ5LDYuMjQtMTQuMjUsMTEuMTMtMjMuMjksMTQuNy05LjE2LDMuNTYtMTguNTEsNS4zNC0yOC4wNiw1LjM0LTE4LjgzLDAtMzQuOTMtNi44MS00OC4yOS0yMC40Mi0xMy4zNi0xMy40OS0yMC4wNC0yOS43OC0yMC4wNC00OC44NnM2LjY4LTM1LjM3LDIwLjA0LTQ4Ljg2YzEzLjM2LTEzLjYyLDI5LjQ2LTIwLjQyLDQ4LjI5LTIwLjQyLDkuMTYsMCwxOC4yLDEuNzUsMjcuMSw1LjI1LDguOSwzLjUsMTYuNTQsOC4zLDIyLjksMTQuNDEsMS4wMiwxLjI3LDEuNDYsMi4yMywxLjM0LDIuODYtLjEzLjY0LS43NiwxLjU5LTEuOTEsMi44NmwtOC43OCw5LjU0Yy0xLjkxLDIuMTctMy44MiwyLjI5LTUuNzMuMzgtOS42Ny0xMC4wNS0yMS4zMS0xNS4wOC0zNC45My0xNS4wOHMtMjMuNzMsNC45Ni0zMi4yNiwxNC44OWMtOC41Myw5LjY3LTEyLjc5LDIxLjA2LTEyLjc5LDM0LjE2czQuMjYsMjQuMzcsMTIuNzksMzQuMTdjOC41Miw5LjkzLDE5LjI4LDE0Ljg5LDMyLjI2LDE0Ljg5LDExLjgzLDAsMjIuMjctMy41NiwzMS4zLTEwLjY5di0yMy42N2gtMjcuNDhjLTEuNTMsMC0yLjU4LS4yNS0zLjE1LS43Ni0uNTctLjUxLS44Ni0xLjU5LS44Ni0zLjI0Ii8+CiAgICAgICAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNMTE3Ny4yOCwxMzIuNTZWNi45N2MwLTEuNTMuMjktMi41OC44Ni0zLjE1LjU3LS41NywxLjYyLS44NiwzLjE1LS44Nmg4NS43YzEuNjUsMCwyLjc3LjI4LDMuMzQuODYuNTcuNTcuODYsMS42Mi44NiwzLjE1djExLjY0YzAsMS41My0uMjksMi41OC0uODYsMy4xNS0uNTcuNTctMS42OS44Ni0zLjM0Ljg2aC02Ni42MXYzNi42NWg2My43NWMxLjY1LDAsMi43Ny4yOSwzLjM0Ljg2LjU3LjU3Ljg2LDEuNjkuODYsMy4zNHYxMS42NGMwLDEuNTMtLjI5LDIuNTgtLjg2LDMuMTUtLjU3LjU3LTEuNjkuODYtMy4zNC44NmgtNjMuNzV2MzcuNmg2Ni42MWMxLjY1LDAsMi43Ny4yOSwzLjM0Ljg2LjU3LjU3Ljg2LDEuNjkuODYsMy4zNHYxMS42NGMwLDEuNTMtLjI5LDIuNTgtLjg2LDMuMTUtLjU3LjU3LTEuNjkuODYtMy4zNC44NmgtODUuN2MtMS42NSwwLTIuNzQtLjI5LTMuMjQtLjg2LS41MS0uNTctLjc2LTEuNjItLjc2LTMuMTUiLz4KICAgICAgICA8cGF0aCBjbGFzcz0iY2xzLTEiIGQ9Ik0xMjc4LjA1LDEzMi41NmwxNi4wMy0xMzAuMzZjLjEyLTEuMTUuNy0xLjcyLDEuNzItMS43MmgxLjMzYy44OSwwLDEuNjUuNTcsMi4yOSwxLjcybDYxLjY1LDEwMy4wNyw2MS42NS0xMDMuMDdjLjY0LTEuMTUsMS40LTEuNzIsMi4yOS0xLjcyaDEuMzRjMS4wMiwwLDEuNTkuNTcsMS43MiwxLjcybDE2LjAzLDEzMC4zNmMuMzgsMi42Ny0uOTUsNC4wMS00LjAxLDQuMDFoLTE1LjA4Yy0xLjUzLDAtMi41MS0uMjUtMi45Ni0uNzYtLjQ1LS41MS0uOC0xLjU5LTEuMDUtMy4yNWwtOC40LTc3Ljg3LTQ2LjE5LDgwLjM1Yy0xLjkxLDIuNjctMy4zNyw0LjAxLTQuMzksNC4wMWgtMS45MWMtMS4xNSwwLTIuNjEtMS4zNC00LjM5LTQuMDFsLTQ1LjYyLTc5Ljc4LTguOTcsNzcuM2MtLjI2LDEuNjYtLjY0LDIuNzQtMS4xNCwzLjI1LS41MS41MS0xLjUzLjc2LTMuMDUuNzZoLTE1LjA4Yy0zLjE4LDAtNC40NS0xLjM0LTMuODItNC4wMSIvPgogICAgICA8L2c+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4=" alt="Rosa Selvagem" onerror="this.style.display='none'">
+<div class="hd-sb">Catálogo WhatsApp</div>
+</a>
+<button class="ct-b" id="cBtn" onclick="openDw()">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+<span class="ct-bg" id="bg">0</span>
+</button>
+</div></header>
+
+<a href="https://rosaselvagemoficial.com.br/" class="bk">← Voltar para a loja</a>
+
+<section class="hr"><div>
+<h1>🌹 Kits Promocionais</h1>
+<p>Escolha seus kits favoritos e finalize pelo WhatsApp com atendimento exclusivo</p>
+<div class="hr-bd"><span class="hr-b">🔒 Compra Segura</span><span class="hr-b">🚚 Frete Grátis</span><span class="hr-b">💬 Suporte Humano</span></div>
+</div></section>
+
+<section class="sc">
+<div class="sc-hd"><h2 class="sc-t">Mais vendidos</h2><span class="sc-c" id="scCt">0 itens selecionados</span></div>
+<div class="gd" id="grid"></div>
+</section>
+
+<!-- ===== DEPOIMENTOS ===== -->
+<section class="dp">
+<div class="dp-hd">
+<h2 class="dp-t">💬 Quem comprou, aprovou</h2>
+<div class="dp-nav">
+<button class="dp-arr" onclick="document.getElementById('dpScroll').scrollBy({left:-234,behavior:'smooth'})">‹</button>
+<button class="dp-arr" onclick="document.getElementById('dpScroll').scrollBy({left:234,behavior:'smooth'})">›</button>
+</div>
+</div>
+<div class="dp-scroll" id="dpScroll">
+
+<!-- DEPOIMENTO 1 -->
+<!-- ⚠️ Troque o src das imagens por fotos reais das clientes -->
+<div class="dp-cd">
+<div style="position:relative">
+<img class="dp-ph" src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=400&h=530&fit=crop&crop=face" alt="Foto da cliente">
+<div class="dp-stars" style="bottom:-14px"><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span></div>
+</div>
+<div class="dp-info">
+<div class="dp-nm">Ana Paula C. <span class="dp-vf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+<p class="dp-tx">Comprei pelo WhatsApp e amei! Atendimento super rápido e o produto é maravilhoso 🌹</p>
+<div class="dp-tg">✓ Comprou pelo WhatsApp</div>
+</div>
+</div>
+
+<!-- DEPOIMENTO 2 -->
+<div class="dp-cd">
+<div style="position:relative">
+<img class="dp-ph" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=530&fit=crop&crop=face" alt="Foto da cliente">
+<div class="dp-stars" style="bottom:-14px"><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span></div>
+</div>
+<div class="dp-info">
+<div class="dp-nm">Thaismara D. <span class="dp-vf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+<p class="dp-tx">Única que funcionou depois de testar tantas outras. Excepcional, estou recomendando a todos!</p>
+<div class="dp-tg">✓ Comprou pelo WhatsApp</div>
+</div>
+</div>
+
+<!-- DEPOIMENTO 3 -->
+<div class="dp-cd">
+<div style="position:relative">
+<img class="dp-ph" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&h=530&fit=crop&crop=face" alt="Foto da cliente">
+<div class="dp-stars" style="bottom:-14px"><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span></div>
+</div>
+<div class="dp-info">
+<div class="dp-nm">Sabrina A. <span class="dp-vf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+<p class="dp-tx">Ameiiiiii! Resultado incrível já na primeira semana. Super recomendo 💕</p>
+<div class="dp-tg">✓ Comprou pelo WhatsApp</div>
+</div>
+</div>
+
+<!-- DEPOIMENTO 4 -->
+<div class="dp-cd">
+<div style="position:relative">
+<img class="dp-ph" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=530&fit=crop&crop=face" alt="Foto da cliente">
+<div class="dp-stars" style="bottom:-14px"><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span></div>
+</div>
+<div class="dp-info">
+<div class="dp-nm">Fernanda M. <span class="dp-vf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+<p class="dp-tx">Já usei um tempo atrás e pra mim deu um ótimo resultado, portanto resolvi comprar novamente</p>
+<div class="dp-tg">✓ Comprou pelo WhatsApp</div>
+</div>
+</div>
+
+<!-- DEPOIMENTO 5 -->
+<div class="dp-cd">
+<div style="position:relative">
+<img class="dp-ph" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=530&fit=crop&crop=face" alt="Foto da cliente">
+<div class="dp-stars" style="bottom:-14px"><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span></div>
+</div>
+<div class="dp-info">
+<div class="dp-nm">Carolina R. <span class="dp-vf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+<p class="dp-tx">Comprei o kit completo pelo WhatsApp, a menina me ajudou a escolher. Chegou em 5 dias!</p>
+<div class="dp-tg">✓ Comprou pelo WhatsApp</div>
+</div>
+</div>
+
+<!-- DEPOIMENTO 6 -->
+<div class="dp-cd">
+<div style="position:relative">
+<img class="dp-ph" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=400&h=530&fit=crop&crop=face" alt="Foto da cliente">
+<div class="dp-stars" style="bottom:-14px"><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span><span class="dp-star">★</span></div>
+</div>
+<div class="dp-info">
+<div class="dp-nm">Larissa D. <span class="dp-vf"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></span></div>
+<p class="dp-tx">Terceira compra pelo WhatsApp! Atendimento sempre carinhoso e frete grátis. Amo 🌹</p>
+<div class="dp-tg">✓ Comprou pelo WhatsApp</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ===== ONDE ESTAMOS ===== -->
+<section class="oe">
+<h2 class="oe-t">Onde estamos</h2>
+<div class="oe-wrap">
+<div class="oe-track">
+<span class="oe-item"><span class="oe-dot"></span>Drogaria Venancio</span>
+<span class="oe-item"><span class="oe-dot"></span>PanVel Farmácias</span>
+<span class="oe-item"><span class="oe-dot"></span>Drogaria Globo</span>
+<span class="oe-item"><span class="oe-dot"></span>Drogaria São Paulo</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Recife</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping RioMar</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Iguatemi</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Tacaruna</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Plaza</span>
+<span class="oe-item"><span class="oe-dot"></span>Droga Raia</span>
+<span class="oe-item"><span class="oe-dot"></span>Pague Menos</span>
+<span class="oe-item"><span class="oe-dot"></span>Farmácia Indiana</span>
+<!-- duplicado para loop contínuo -->
+<span class="oe-item"><span class="oe-dot"></span>Drogaria Venancio</span>
+<span class="oe-item"><span class="oe-dot"></span>PanVel Farmácias</span>
+<span class="oe-item"><span class="oe-dot"></span>Drogaria Globo</span>
+<span class="oe-item"><span class="oe-dot"></span>Drogaria São Paulo</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Recife</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping RioMar</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Iguatemi</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Tacaruna</span>
+<span class="oe-item"><span class="oe-dot"></span>Shopping Plaza</span>
+<span class="oe-item"><span class="oe-dot"></span>Droga Raia</span>
+<span class="oe-item"><span class="oe-dot"></span>Pague Menos</span>
+<span class="oe-item"><span class="oe-dot"></span>Farmácia Indiana</span>
+</div>
+</div>
+</section>
+
+<div class="tb">
+<div class="tb-i"><div class="tb-ic">🚚</div><div class="tb-t">Frete Grátis</div><div class="tb-d">5 a 15 dias úteis</div></div>
+<div class="tb-i"><div class="tb-ic">💬</div><div class="tb-t">Suporte Humano</div><div class="tb-d">Atendimento dedicado</div></div>
+<div class="tb-i"><div class="tb-ic">🔒</div><div class="tb-t">Compra Segura</div><div class="tb-d">100% protegido</div></div>
+<div class="tb-i"><div class="tb-ic">🏷️</div><div class="tb-t">Desconto Exclusivo</div><div class="tb-d">Ofertas incríveis</div></div>
+</div>
+
+<footer class="ft">
+<div style="font-weight:700;color:#666;margin-bottom:3px">Rosa Selvagem Brasil</div>
+<p>CNPJ: 46.643.218/0001-65 | Todos os direitos reservados</p>
+<p style="margin-top:3px"><a href="https://rosaselvagemoficial.com.br/">Visitar loja completa →</a></p>
+</footer>
+
+<div class="fb" id="fbar">
+<div><div class="fb-ct" id="fbCt">0</div><div class="fb-tl" id="fbTl">R$ 0</div></div>
+<button class="bt-wa" onclick="openDw()">
+<svg viewBox="0 0 24 24" fill="#fff"><path d="M12.05 2a9.86 9.86 0 00-8.37 4.66A9.82 9.82 0 002.16 12c0 1.86.52 3.67 1.5 5.24l-1.6 5.83 5.98-1.57A9.84 9.84 0 0012.05 22c5.47 0 9.9-4.44 9.9-9.9S17.52 2 12.05 2zm5.42 13.61c-.23.65-.47.71-.79.73a4.6 4.6 0 01-1.39-.09 12.3 12.3 0 01-5.28-4.65c-.82-1.09-1.38-2.29-1.54-2.68a2.68 2.68 0 01.79-2.83c.22-.22.47-.29.63-.29h.45c.2 0 .39.08.57.54.23.56.77 1.9.84 2.04.07.13.04.3-.04.46-.09.17-.13.27-.26.42-.13.14-.28.32-.4.43-.13.12-.27.26-.12.52.16.26.7 1.16 1.5 1.87.78.62 1.48.93 1.83 1.08.26.11.42.08.58-.06.16-.14.66-.77.84-1.04.18-.26.35-.22.59-.13.24.09 1.52.72 1.78.85.26.13.44.2.5.3.07.11.07.66-.16 1.3z"/></svg>
+Comprar pelo WhatsApp</button>
+</div>
+
+<div class="ov" id="ov" onclick="closeDw()">
+<div class="dw" onclick="event.stopPropagation()">
+<div class="dw-hd"><div><div class="dw-t">Seu Pedido 🌹</div><div class="dw-st">Revise e envie pelo WhatsApp</div></div><button class="dw-cl" onclick="closeDw()">✕</button></div>
+<div class="dw-bd" id="dwBd"></div>
+<div class="dw-ft" id="dwFt" style="display:none">
+<div class="dw-tr"><span class="dw-tl">Total do pedido</span><span class="dw-tv" id="dwTl">R$ 0</span></div>
+<button class="bt-sd" onclick="send()">
+<svg viewBox="0 0 24 24" fill="#fff"><path d="M12.05 2a9.86 9.86 0 00-8.37 4.66A9.82 9.82 0 002.16 12c0 1.86.52 3.67 1.5 5.24l-1.6 5.83 5.98-1.57A9.84 9.84 0 0012.05 22c5.47 0 9.9-4.44 9.9-9.9S17.52 2 12.05 2zm5.42 13.61c-.23.65-.47.71-.79.73a4.6 4.6 0 01-1.39-.09 12.3 12.3 0 01-5.28-4.65c-.82-1.09-1.38-2.29-1.54-2.68a2.68 2.68 0 01.79-2.83c.22-.22.47-.29.63-.29h.45c.2 0 .39.08.57.54.23.56.77 1.9.84 2.04.07.13.04.3-.04.46-.09.17-.13.27-.26.42-.13.14-.28.32-.4.43-.13.12-.27.26-.12.52.16.26.7 1.16 1.5 1.87.78.62 1.48.93 1.83 1.08.26.11.42.08.58-.06.16-.14.66-.77.84-1.04.18-.26.35-.22.59-.13.24.09 1.52.72 1.78.85.26.13.44.2.5.3.07.11.07.66-.16 1.3z"/></svg>
+<span id="sTxt">Enviar pedido pelo WhatsApp</span></button>
+<p class="dw-ds">Você será redirecionado ao WhatsApp com o pedido pronto</p>
+</div>
+</div>
+</div>
+
+<script>
+var W='5581988024507',C={},
+P=[
+{id:1,n:'RELAMPAGO - Óleo Clareador Corporal',p:99.9,o:147,d:32,g:'prod-1.png',i:'18,49',f:0},
+{id:2,n:'RELAMPAGO - Kit Rosa Candy: Sérum Clareador Íntimo + Óleo',p:189,o:226,d:16,g:'prod-2.png',i:'34,98',f:1},
+{id:3,n:'RELAMPAGO - Kit MC Mirella - Clareador de PPK',p:239.9,o:323,d:26,g:'prod-3.png',i:'44,40',f:1},
+{id:4,n:'RELAMPAGO - Duplo Clareamento',p:199.9,o:263,d:24,g:'prod-4.png',i:'36,99',f:1},
+{id:5,n:'Sérum Lifting Anti-Aging',p:69.99,o:84,d:17,g:'prod-5.png',i:'12,95',f:0},
+{id:6,n:'Sérum Candy Clareador Íntimo',p:97,o:129,d:25,g:'prod-6.png',i:'17,95',f:0}
+];
+var B='';
+function fm(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function gi(){return Object.entries(C).map(function(e){var r=P.find(function(x){return x.id==+e[0]});return{id:r.id,n:r.n,p:r.p,img:r.g,q:e[1]}})}
+function gt(){return gi().reduce(function(s,i){return s+i.p*i.q},0)}
+function gc(){return Object.values(C).reduce(function(s,q){return s+q},0)}
+function render(){
+var c=gc(),t=gt(),g=document.getElementById('grid'),bg=document.getElementById('bg'),cb=document.getElementById('cBtn'),fb=document.getElementById('fbar');
+if(c>0){bg.textContent=c;bg.className='ct-bg on';cb.className='ct-b on'}else{bg.className='ct-bg';cb.className='ct-b'}
+if(c>0){fb.className='fb on';document.getElementById('fbCt').textContent=c+(c===1?' kit':' kits');document.getElementById('fbTl').textContent=fm(t);document.body.className='hs'}else{fb.className='fb';document.body.className=''}
+document.getElementById('scCt').textContent=c+(c===1?' item selecionado':' itens selecionados');
+g.innerHTML=P.map(function(p,i){var s=!!C[p.id];
+return '<div class="cd'+(s?' sel':'')+'" style="animation-delay:'+i*.04+'s" onclick="tog('+p.id+')">'
++(p.d?'<div class="cd-dc">\u2193 '+p.d+'%</div>':'')
++(s?'<div class="cd-ck"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>':'')
++'<div class="cd-iw"><div class="cd-sk" id="sk'+p.id+'"></div><img class="cd-im" src="'+p.g+'" alt="" loading="lazy" onload="this.classList.add(\'ld\');document.getElementById(\'sk'+p.id+'\').style.display=\'none\'"></div>'
++'<div class="cd-bd"><h3 class="cd-nm">'+p.n+'</h3><div class="cd-pr"><div class="cd-p1"><span class="cd-pv">'+fm(p.p)+'</span>'+(p.o?'<span class="cd-po">'+fm(p.o)+'</span>':'')+'</div>'
++'<div class="cd-pi">até <strong>6x</strong> de <strong>R$ '+p.i+'</strong></div>'
++'<div class="cd-fs '+(p.f?'fr':'ec')+'">'+(p.f?'Frete Grátis':'Frete Econômico')+'</div></div>'
++'<div class="cd-ac">'+(s?'<div class="qt-c" onclick="event.stopPropagation()"><button class="qt-b" onclick="cq('+p.id+',-1)">\u2212</button><span class="qt-v">'+C[p.id]+'</span><button class="qt-b" onclick="cq('+p.id+',1)">+</button></div>':'<button class="bt-sl" onclick="event.stopPropagation();tog('+p.id+')">SELECIONAR KIT</button>')
++'</div></div></div>'}).join('')}
+function rDw(){
+var bd=document.getElementById('dwBd'),ft=document.getElementById('dwFt'),its=gi();
+if(!its.length){bd.innerHTML='<p class="dw-em">Nenhum kit selecionado</p>';ft.style.display='none';return}
+bd.innerHTML=its.map(function(it){return '<div class="dw-it"><img class="dw-ig" src="'+it.img+'" alt="">'
++'<div class="dw-inf"><div class="dw-inm">'+it.n+'</div><div class="dw-ip">'+it.q+'x '+fm(it.p)+' = <strong>'+fm(it.p*it.q)+'</strong></div></div>'
++'<div class="dw-q"><button class="dw-qb" onclick="cq('+it.id+',-1)">\u2212</button><span class="dw-qv">'+it.q+'</span><button class="dw-qb" onclick="cq('+it.id+',1)">+</button></div></div>'}).join('');
+ft.style.display='block';document.getElementById('dwTl').textContent=fm(gt())}
+function tog(id){C[id]?delete C[id]:C[id]=1;render();rDw()}
+function cq(id,d){var v=(C[id]||1)+d;v<1?delete C[id]:C[id]=v;render();rDw()}
+function openDw(){if(!gc())return;rDw();document.getElementById('ov').className='ov op';document.body.style.overflow='hidden'}
+function closeDw(){document.getElementById('ov').className='ov';document.body.style.overflow=''}
+function send(){
+var its=gi(),ls=its.map(function(i){return'\u2022 '+i.q+'x '+i.n+' \u2014 '+fm(i.p*i.q)}).join('\n');
+var msg='Olá! 🌹 Me interessei pelos seguintes produtos da Rosa Selvagem e gostaria de comprar:\n\n'+ls+'\n\n💰 Total: '+fm(gt())+'\n\nPodemos prosseguir com o pedido?';
+window.open('https://wa.me/'+W+'?text='+encodeURIComponent(msg),'_blank');
+var b=document.getElementById('sTxt');b.textContent='\u2713 Enviado!';setTimeout(function(){b.textContent='Enviar pedido pelo WhatsApp'},3e3)}
+render();
+</script>
+</body>
+</html>
